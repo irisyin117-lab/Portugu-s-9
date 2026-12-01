@@ -1,0 +1,829 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F3F5EC">
+<title>Português 90</title>
+
+<style>
+:root {
+  --bg: #F3F5EC;
+  --green: #49664B;
+  --deep: #344B39;
+  --sage: #7E9A75;
+  --muted: #71806E;
+  --white: #FFFFFF;
+  --line: #E2E8DC;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px 16px 40px;
+  background: var(--bg);
+  color: var(--deep);
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 4px 20px;
+}
+
+header small {
+  color: var(--muted);
+  letter-spacing: 1.5px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: 30px;
+  margin: 8px 0 4px;
+}
+
+header p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+.logo {
+  background: #DCE7D5;
+  color: var(--green);
+  padding: 15px;
+  border-radius: 18px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 17px;
+  margin: 13px 0;
+  box-shadow: 0 3px 15px #334b3909;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.progress {
+  height: 8px;
+  background: #E7EBE1;
+  border-radius: 20px;
+  margin: 15px 0;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--sage);
+  width: 0%;
+  transition: .3s;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.stats div {
+  background: #F6F7F2;
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.stats strong {
+  display: block;
+  font-size: 16px;
+}
+
+.stats small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+nav {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 14px 0;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 10;
+}
+
+nav button {
+  border: none;
+  border-radius: 30px;
+  background: #E7EBE1;
+  padding: 10px 14px;
+  color: var(--green);
+  white-space: nowrap;
+}
+
+nav button.active {
+  background: var(--green);
+  color: white;
+}
+
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+}
+
+h2 {
+  font-size: 20px;
+  margin: 16px 0 6px;
+}
+
+h3 {
+  font-size: 16px;
+}
+
+.pill {
+  background: #DFEADD;
+  color: var(--green);
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.task {
+  display: flex;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #EDF0E9;
+  font-size: 14px;
+}
+
+.task input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--sage);
+}
+
+.task small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.note {
+  background: #E4EBDD;
+  border-radius: 14px;
+  padding: 14px;
+  margin: 13px 0;
+}
+
+.note p {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.quick {
+  background: white;
+  border: none;
+  border-radius: 14px;
+  padding: 16px;
+  text-align: left;
+  color: var(--green);
+}
+
+.quick strong {
+  display: block;
+  color: var(--deep);
+  margin-top: 8px;
+}
+
+.quick small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #FBFCF9;
+  color: var(--deep);
+  font: inherit;
+  margin: 7px 0 14px;
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+.primary {
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 13px;
+  font-weight: bold;
+  width: 100%;
+  cursor: pointer;
+}
+
+.secondary {
+  background: #E4EBDD;
+  color: var(--green);
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.word-card {
+  background: #EEF2E9;
+  border-radius: 15px;
+  text-align: center;
+  padding: 30px 15px;
+  margin: 15px 0;
+  cursor: pointer;
+}
+
+.word-card strong {
+  font-size: 25px;
+}
+
+.word-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #EDF0E9;
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 10px;
+  padding: 30px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <small>PORTUGUÊS EUROPEU · PT-PT</small>
+    <h1>Português 90</h1>
+    <p>你的90天葡萄牙语成长空间</p>
+  </div>
+  <div class="logo">P90</div>
+</header>
+
+<section class="card">
+  <div class="row">
+    <strong>学习总进度</strong>
+    <span class="pill">90天计划</span>
+  </div>
+
+  <div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div class="row muted">
+    <span id="progressText">第1天 · 起点 A1</span>
+    <span>目标 B1</span>
+  </div>
+
+  <div class="stats">
+    <div>
+      <strong id="taskCount">0/6</strong>
+      <small>今日任务完成</small>
+    </div>
+    <div>
+      <strong>150分钟</strong>
+      <small>每日学习时长</small>
+    </div>
+    <div>
+      <strong>13周</strong>
+      <small>学习路线</small>
+    </div>
+  </div>
+</section>
+
+<nav>
+  <button class="active" data-page="home">首页</button>
+  <button data-page="plan">计划</button>
+  <button data-page="vocab">词汇</button>
+  <button data-page="writing">写作</button>
+  <button data-page="speaking">口语</button>
+  <button data-page="review">复盘</button>
+</nav>
+
+<!-- 首页 -->
+<section id="home" class="panel active">
+  <h2>今天的学习任务</h2>
+  <p class="muted">DAY 01 · APRESENTAÇÃO PESSOAL</p>
+
+  <div class="card" id="taskList"></div>
+
+  <div class="note">
+    <strong>今日学习提醒</strong>
+    <p>把今天学到的葡语知识真正用在口语和写作中。</p>
+  </div>
+
+  <h2>快速进入</h2>
+  <div class="quick-grid">
+    <button class="quick" onclick="showPage('plan')">
+      ▦ <strong>学习计划</strong>
+      <small>查看13周安排</small>
+    </button>
+    <button class="quick" onclick="showPage('vocab')">
+      ✳ <strong>词汇中心</strong>
+      <small>记忆与复习单词</small>
+    </button>
+    <button class="quick" onclick="showPage('writing')">
+      ✎ <strong>写作中心</strong>
+      <small>写作与批改</small>
+    </button>
+    <button class="quick" onclick="showPage('speaking')">
+      ◉ <strong>口语中心</strong>
+      <small>每日口语练习</small>
+    </button>
+  </div>
+</section>
+
+<!-- 学习计划 -->
+<section id="plan" class="panel">
+  <h2>90天学习路线</h2>
+
+  <div class="card">
+    <label>选择学习周次</label>
+    <select id="weekSelect" onchange="renderWeek()"></select>
+    <h3 id="weekTitle"></h3>
+    <strong>本周能力目标</strong>
+    <p id="weekGoal"></p>
+    <strong>核心词汇与语法</strong>
+    <p id="weekContent"></p>
+    <strong>本周写作任务</strong>
+    <div class="note" id="weekWriting"></div>
+  </div>
+
+  <h3>每日学习时间建议</h3>
+  <div class="card">
+    <p>教材与语法：35分钟</p>
+    <p>词汇记忆：20分钟</p>
+    <p>听力输入：30分钟</p>
+    <p>口语输出：40分钟</p>
+    <p>写作练习：20分钟</p>
+    <p>复盘纠错：5分钟</p>
+  </div>
+</section>
+
+<!-- 词汇 -->
+<section id="vocab" class="panel">
+  <h2>Vocabulário 词汇中心</h2>
+  <p class="muted">每日建议15个新词，结合主题学习。</p>
+
+  <div class="card">
+    <span class="pill">A1 · 个人介绍</span>
+    <div class="word-card" onclick="flipWord()">
+      <strong id="word">apresentar-se</strong>
+      <p id="meaning">点击卡片查看中文释义</p>
+    </div>
+    <div class="row">
+      <button class="secondary" onclick="previousWord()">上一个</button>
+      <button class="secondary" onclick="nextWord()">下一个</button>
+    </div>
+  </div>
+
+  <div class="card" id="wordList"></div>
+
+  <div class="note">
+    <strong>推荐词书</strong>
+    <p>A1 European Portuguese Vocabulary — Dr. Mark Temperley。</p>
+  </div>
+</section>
+
+<!-- 写作 -->
+<section id="writing" class="panel">
+  <h2>Escrita 写作中心</h2>
+
+  <div class="card">
+    <span class="pill">DAY 01 · A1</span>
+    <h3>Apresentação pessoal</h3>
+    <p>用葡萄牙语介绍自己、专业、学习经历和兴趣。</p>
+    <p class="muted">建议长度：60–80词</p>
+  </div>
+
+  <div class="card">
+    <label>当前水平</label>
+    <select id="level">
+      <option>A1</option>
+      <option>A2</option>
+      <option>B1</option>
+    </select>
+
+    <label>批改模式</label>
+    <select id="mode">
+      <option>全面检查</option>
+      <option>语法专项</option>
+      <option>用词表达</option>
+      <option>B1升级</option>
+      <option>考试评分</option>
+    </select>
+
+    <label>我的葡语作文</label>
+    <textarea id="essay" placeholder="Olá! Chamo-me..."></textarea>
+
+    <div class="row muted">
+      <span id="wordCount">0个词</span>
+      <button class="secondary" onclick="saveEssay()">保存草稿</button>
+    </div>
+
+    <button class="primary" onclick="checkEssay()">
+      ✧ 智能批改我的作文
+    </button>
+
+    <p class="muted">
+      当前版本生成AI批改指令。真正自动批改需要接入安全的AI后端。
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>批改项目</h3>
+    <p>✓ 拼写与重音符号</p>
+    <p>✓ 语法与时态</p>
+    <p>✓ 词汇搭配</p>
+    <p>✓ 句式结构</p>
+    <p>✓ 欧洲葡语自然度</p>
+  </div>
+</section>
+
+<!-- 口语 -->
+<section id="speaking" class="panel">
+  <h2>Oralidade 口语中心</h2>
+
+  <div class="card">
+    <span class="pill">A1 · DAY 01</span>
+    <h3>Fala sobre ti.</h3>
+    <p>用葡萄牙语介绍自己，尝试连续表达1分钟。</p>
+
+    <p>Chamo-me...</p>
+    <p>Sou de...</p>
+    <p>Estudo...</p>
+    <p>Estou a aprender português porque...</p>
+    <p>Nos meus tempos livres, gosto de...</p>
+  </div>
+
+  <div class="card">
+    <h3>口语训练流程</h3>
+    <p>01 跟读：模仿欧洲葡语发音</p>
+    <p>02 复述：不看文本重新表达</p>
+    <p>03 录音：完成1分钟主题表达</p>
+    <p>04 复盘：检查停顿与表达完整度</p>
+  </div>
+
+  <div class="card">
+    <h3>视频资源</h3>
+    <p>The Sounds of Portuguese</p>
+    <a href="https://www.youtube.com/results?search_query=The+Sounds+of+Portuguese"
+       target="_blank">查找发音视频 ↗</a>
+    <hr>
+    <p>Portuguese Lab</p>
+    <a href="https://www.youtube.com/results?search_query=Portuguese+Lab+A1"
+       target="_blank">查找A1听力视频 ↗</a>
+  </div>
+</section>
+
+<!-- 复盘 -->
+<section id="review" class="panel">
+  <h2>Revisão 学习复盘</h2>
+
+  <div class="card">
+    <label>今天最有收获的内容</label>
+    <textarea id="reflection"></textarea>
+
+    <label>今天最困难的地方</label>
+    <textarea id="difficulty"></textarea>
+
+    <label>明天准备改进什么</label>
+    <textarea id="tomorrow"></textarea>
+
+    <button class="primary" onclick="saveReview()">
+      保存今日复盘
+    </button>
+    <p id="reviewStatus" class="muted"></p>
+  </div>
+</section>
+
+<footer>
+  PORTUGUÊS 90 · PT-PT<br>
+  学习 · 输出 · 复盘
+</footer>
+
+<script>
+const tasks = [
+  ["教材学习","Português em Foco 1：自我介绍"],
+  ["词汇积累","学习15个个人信息主题词汇"],
+  ["语法训练","ser、estar、ter的基本用法"],
+  ["听力输入","听一段欧洲葡语自我介绍"],
+  ["口语输出","录制1分钟葡语自我介绍"],
+  ["写作输出","完成60–80词个人介绍"]
+];
+
+const weeks = [
+  ["自我介绍与基础表达","能介绍自己、家庭、学习和兴趣","自我介绍、国籍、专业、语言、兴趣","写一篇60–80词的个人介绍"],
+  ["日常生活与现在时","描述日常安排和习惯","作息、时间、频率、日常活动","写一篇80词的日常生活记录"],
+  ["城市、购物与生活服务","完成基本生活场景交流","城市设施、购物、问路、价格","介绍你生活的城市"],
+  ["A1整合与A2过渡","整合基础语法并扩展表达","周末活动、计划、比较、连接词","描述一次周末安排"],
+  ["旅行、交通与住宿","描述旅行计划并处理常见需求","交通、住宿、旅行、方向","写一份旅行计划"],
+  ["过去经历与叙事","使用简单过去时讲述经历","pretérito perfeito、旅行经历","讲述一次特别的经历"],
+  ["过去习惯与两种过去时","区分过去习惯和已完成事件","pretérito imperfeito/perfeito","比较过去与现在的生活"],
+  ["教育、语言与未来规划","表达学习经历和未来目标","教育、语言学习、未来计划","介绍自己的学习目标"],
+  ["B1表达：观点与理由","表达观点、解释原因并举例","观点表达、因果、让步","写一篇观点短文"],
+  ["B1沟通：问题解决与互动","提出建议、解释问题、协商方案","建议、请求、解决问题","写一封解决问题的邮件"],
+  ["综合话题与自然表达","围绕熟悉话题连续表达","文化、社会、生活方式","写一篇150词左右的短文"],
+  ["B1模拟与查漏补缺","完成综合练习并定位薄弱项","四项能力综合训练","完成一篇B1模拟写作"],
+  ["最后6天：90天总验收","检查90天学习成果","复习、模拟、错题回顾","完成最终写作任务"]
+];
+
+const vocabulary = [
+  ["apresentar-se","自我介绍"],
+  ["a nacionalidade","国籍"],
+  ["a profissão","职业"],
+  ["o curso","课程／专业"],
+  ["os interesses","兴趣"],
+  ["aprender","学习"],
+  ["a oportunidade","机会"],
+  ["a experiência","经历／经验"]
+];
+
+function getData(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem("p90_" + key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function saveData(key, value) {
+  localStorage.setItem("p90_" + key, JSON.stringify(value));
+}
+
+// 页面切换
+function showPage(id) {
+  document.querySelectorAll(".panel").forEach(p => {
+    p.classList.toggle("active", p.id === id);
+  });
+
+  document.querySelectorAll("nav button").forEach(b => {
+    b.classList.toggle("active", b.dataset.page === id);
+  });
+
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+document.querySelectorAll("nav button").forEach(button => {
+  button.addEventListener("click", () => showPage(button.dataset.page));
+});
+
+// 每日任务
+function renderTasks() {
+  const checks = getData("checks", Array(6).fill(false));
+  const list = document.getElementById("taskList");
+
+  list.innerHTML = tasks.map((task, i) => `
+    <label class="task">
+      <input type="checkbox" data-index="${i}" ${checks[i] ? "checked" : ""}>
+      <span>
+        <b>${task[0]}</b>
+        <small>${task[1]}</small>
+      </span>
+    </label>
+  `).join("");
+
+  list.querySelectorAll("input").forEach(input => {
+    input.addEventListener("change", event => {
+      const values = getData("checks", Array(6).fill(false));
+      values[Number(event.target.dataset.index)] = event.target.checked;
+      saveData("checks", values);
+      updateProgress();
+    });
+  });
+
+  updateProgress();
+}
+
+function updateProgress() {
+  const checks = getData("checks", Array(6).fill(false));
+  const count = checks.filter(Boolean).length;
+
+  document.getElementById("taskCount").textContent = count + "/6";
+  document.getElementById("progressBar").style.width =
+    (count / 6 * 100) + "%";
+
+  document.getElementById("progressText").textContent =
+    count === 6 ? "今日任务已完成！" : "第1天 · 起点 A1";
+}
+
+// 13周计划
+const weekSelect = document.getElementById("weekSelect");
+
+weeks.forEach((week, index) => {
+  const option = document.createElement("option");
+  option.value = index;
+  option.textContent = "第" + (index + 1) + "周 · " + week[0];
+  weekSelect.appendChild(option);
+});
+
+function renderWeek() {
+  const week = weeks[Number(weekSelect.value)];
+
+  document.getElementById("weekTitle").textContent = week[0];
+  document.getElementById("weekGoal").textContent = week[1];
+  document.getElementById("weekContent").textContent = week[2];
+  document.getElementById("weekWriting").textContent = week[3];
+}
+
+weekSelect.addEventListener("change", renderWeek);
+
+// 词汇卡片
+let currentWord = 0;
+let isFlipped = false;
+
+function renderWord() {
+  const item = vocabulary[currentWord];
+
+  document.getElementById("word").textContent =
+    isFlipped ? item[1] : item[0];
+
+  document.getElementById("meaning").textContent =
+    isFlipped ? "点击查看葡语" : "点击卡片查看中文释义";
+}
+
+function flipWord() {
+  isFlipped = !isFlipped;
+  renderWord();
+}
+
+function nextWord() {
+  currentWord = (currentWord + 1) % vocabulary.length;
+  isFlipped = false;
+  renderWord();
+}
+
+function previousWord() {
+  currentWord =
+    (currentWord - 1 + vocabulary.length) % vocabulary.length;
+  isFlipped = false;
+  renderWord();
+}
+
+document.getElementById("wordList").innerHTML =
+  vocabulary.map(item => `
+    <div class="word-item">
+      <b>${item[0]}</b>
+      <span>${item[1]}</span>
+    </div>
+  `).join("");
+
+// 写作草稿
+const essay = document.getElementById("essay");
+
+essay.value = getData("essay", "");
+
+function updateWordCount() {
+  const text = essay.value.trim();
+  const count = text ? text.split(/\s+/).length : 0;
+
+  document.getElementById("wordCount").textContent =
+    count + "个词";
+}
+
+essay.addEventListener("input", updateWordCount);
+updateWordCount();
+
+function saveEssay() {
+  saveData("essay", essay.value);
+  alert("作文草稿已保存到当前设备。");
+}
+
+function checkEssay() {
+  if (!essay.value.trim()) {
+    alert("请先输入葡语作文。");
+    return;
+  }
+
+  const prompt = `
+请作为我的欧洲葡萄牙语（PT-PT）写作老师。
+
+当前水平：${document.getElementById("level").value}
+批改模式：${document.getElementById("mode").value}
+
+请完成：
+1. 逐句检查拼写。
+2. 检查语法、时态、冠词和介词。
+3. 检查用词和固定搭配。
+4. 检查句式结构。
+5. 判断表达是否符合欧洲葡萄牙语习惯。
+6. 区分真正错误与可选优化。
+7. 给出每个问题的原句、正确表达和中文解释。
+8. 给出相关知识点和例句。
+9. 最后提供完整修订稿。
+10. 总结我需要重点改进的地方。
+
+请保留我的原意，不要过度改写。
+
+我的作文：
+${essay.value}
+  `;
+
+  const win = window.open(
+    "https://chatgpt.com/",
+    "_blank"
+  );
+
+  // 生成批改指令，方便复制给AI
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(prompt).then(() => {
+      alert("批改指令已复制，请粘贴到AI聊天窗口中。");
+    }).catch(() => {
+      promptFallback(prompt);
+    });
+  } else {
+    promptFallback(prompt);
+  }
+}
+
+function promptFallback(prompt) {
+  const textarea = document.createElement("textarea");
+  textarea.value = prompt;
+  document.body.appendChild(textarea);
+  textarea.select();
+  document.execCommand("copy");
+  textarea.remove();
+  alert("批改指令已准备，请粘贴到AI聊天窗口。");
+}
+
+// 每日复盘
+["reflection","difficulty","tomorrow"].forEach(id => {
+  document.getElementById(id).value = getData(id, "");
+});
+
+function saveReview() {
+  ["reflection","difficulty","tomorrow"].forEach(id => {
+    saveData(id, document.getElementById(id).value);
+  });
+
+  document.getElementById("reviewStatus").textContent =
+    "今日复盘已保存在当前设备。";
+}
+
+// 初始化
+renderTasks();
+renderWeek();
+renderWord();
+</script>
+
+</body>
+</html>
